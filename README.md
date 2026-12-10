@@ -20,7 +20,7 @@ one, and workers for Mautic's cron jobs and queues.
 
 | Tag                   | Mautic | PHP |
 |-----------------------|--------|-----|
-| `7`, `7.3`, `latest`  | 7.2    | 8.4 |
+| `7`, `7.2`, `latest`  | 7.2    | 8.4 |
 
 All images are built for `linux/amd64` and `linux/arm64`.
 
