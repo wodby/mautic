@@ -21,6 +21,29 @@ USER wodby
 ENV IBM_TELEMETRY_DISABLED=true \
     COMPOSER_HOME=/tmp/composer
 
+# Composer refuses to install a package with a known security advisory. Mautic
+# requires versions of two packages that have no fixed release it can use:
+# - guzzlehttp/guzzle ~7.15.2 (fixes are in 7.16 and 7.17);
+# - robrichards/xmlseclibs ^3.0, through its SAML library (fixes are in 4.x).
+# Ignore exactly these advisories, so a new one still stops the build. Remove
+# each package's IDs once Mautic allows a fixed release of it.
+RUN set -ex; \
+    composer config -g policy.advisories.ignore-id --json '[ \
+        "PKSA-w3q2-571g-f8mk", \
+        "PKSA-ts7w-qjfc-3p2g", \
+        "PKSA-3rbx-zm6m-g9fw", \
+        "PKSA-qbjw-g7cw-56zd", \
+        "PKSA-3vmw-783p-b41f", \
+        \
+        "PKSA-jw3d-1qpm-mz68", \
+        "PKSA-s8y7-2chw-1rg9", \
+        "PKSA-z2rb-kv94-fmmm", \
+        "PKSA-6tmd-gxtt-h199", \
+        "PKSA-qm13-mzrz-mrcy", \
+        "PKSA-b8d5-f8d4-sfzq", \
+        "PKSA-3ppy-xmkz-gb4w" \
+    ]'
+
 RUN set -ex; \
     composer create-project "mautic/recommended-project:${MAUTIC_VER}" /var/www/html \
         --no-interaction --no-progress --no-dev; \
