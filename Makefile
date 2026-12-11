@@ -1,6 +1,6 @@
 -include env_make
 
-MAUTIC_VER ?= 7.2.4
+MAUTIC_VER ?= 7.3.0
 MAUTIC_VER_MINOR := $(basename $(MAUTIC_VER))
 MAUTIC_VER_MAJOR := $(basename $(MAUTIC_VER_MINOR))
 
