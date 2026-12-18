@@ -23,7 +23,9 @@ ENV IBM_TELEMETRY_DISABLED=true \
 
 # Composer refuses to install a package with a known security advisory. Mautic
 # requires versions of two packages that have no fixed release it can use:
-# - guzzlehttp/guzzle ~7.15.2 (fixes are in 7.16 and 7.17);
+# - guzzlehttp/guzzle ~7.15.2 (fixes are in 7.16 to 7.19; the Proxy header
+#   advisory PKSA-m2sm-vwsc-j9wy affects only CLI application servers, and
+#   this image serves Mautic through PHP-FPM);
 # - robrichards/xmlseclibs ^3.0, through its SAML library (fixes are in 4.x).
 # Ignore exactly these advisories, so a new one still stops the build. Remove
 # each package's IDs once Mautic allows a fixed release of it.
@@ -34,6 +36,7 @@ RUN set -ex; \
         "PKSA-3rbx-zm6m-g9fw", \
         "PKSA-qbjw-g7cw-56zd", \
         "PKSA-3vmw-783p-b41f", \
+        "PKSA-m2sm-vwsc-j9wy", \
         \
         "PKSA-jw3d-1qpm-mz68", \
         "PKSA-s8y7-2chw-1rg9", \
